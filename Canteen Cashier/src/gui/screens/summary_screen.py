@@ -1,3 +1,4 @@
+#Coder : Endro Delviaro
 import tkinter as tk
 from datetime import date
 from tkinter import messagebox, ttk
@@ -35,10 +36,10 @@ class SummaryScreen(ttk.Frame):
             return
         self.summary_text.configure(
             text=(
-                f"Orders: {report.order_count}\n"
-                f"Items sold: {report.items_sold}\n"
-                f"Gross sales: {format_rupiah(report.gross_sales)}\n"
-                f"Discounts: {format_rupiah(report.discounts)}\n"
-                f"Net sales: {format_rupiah(report.net_sales)}"
+                f"Orders : {report.order_count}\n"
+                f"Items sold : {report.items_sold}\n"
+                f"Gross sales : {format_rupiah(report.gross_sales)}\n"
+                f"Discounts : {format_rupiah(report.discounts)}\n"
+                f"Net sales : {format_rupiah(report.net_sales)}"
             )
         )

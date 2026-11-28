@@ -29,7 +29,7 @@ from .screens.summary_screen import SummaryScreen
 class CashierApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"{APP_NAME} | Canteen Cashier")
+        self.title(f"{APP_NAME} | Syntech Cafe")
         self.geometry("1060x700")
         self.minsize(900, 600)
         self.configure(background=WINDOW_BACKGROUND)
@@ -87,7 +87,7 @@ class CashierApp(tk.Tk):
         ).pack(side="left", padx=22)
         tk.Label(
             header,
-            text="Canteen Cashier",
+            text="Syntech Cafe",
             bg="#ffffff",
             fg=MUTED_COLOR,
             font=("Segoe UI", 10),
