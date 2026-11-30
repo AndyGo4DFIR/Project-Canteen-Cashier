@@ -15,9 +15,9 @@ class PriceQuote:
     def total(self) -> int:
         return self.subtotal - self.total_discount
 class PricingService:
-    COMBO_RATE = 0.10
+    COMBO_RATE = 0.25
     ORDER_DISCOUNT_THRESHOLD = 150_000
-    ORDER_DISCOUNT_RATE = 0.05
+    ORDER_DISCOUNT_RATE = 0.10
     MAIN_CATEGORIES = {"Main", "Rice Bowl"}
     DRINK_CATEGORIES = {"Drink"}
     def calculate(self, cart: Cart) -> PriceQuote:

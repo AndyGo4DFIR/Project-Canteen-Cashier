@@ -2,7 +2,7 @@
 
 Run the unit tests from the project directory:
 
-```powershell
+```powershell or cmd
 python -m unittest discover -s tests -v
 ```
 
