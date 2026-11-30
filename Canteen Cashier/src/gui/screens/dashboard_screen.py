@@ -42,9 +42,9 @@ class DashboardScreen(ttk.Frame):
         ttk.Label(
             promo_card,
             text=(
-                "Pair one Main or Rice Bowl with one Drink and get 25% off the drink.\n"
-                "if your order bigger than 150.000 ur will get 10% discount.\n"
-                "Each main item can pair with one drink."
+                "Pair any Main Course or Rice Bowl with any Drink and get 25% off your drink!\n"
+                "Enjoy an additional 10% discount on orders over Rp150,000.\n"
+                "Each main item can be paired with one drink."
             ),
             style="Muted.TLabel",
             wraplength=680,
