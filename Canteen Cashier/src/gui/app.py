@@ -80,14 +80,14 @@ class CashierApp(tk.Tk):
         header.pack_propagate(False)
         tk.Label(
             header,
-            text="SynCafe",
+            text="SynCāfé",
             bg="#ffffff",
             fg=ACCENT_COLOR,
             font=("Segoe UI", 19, "bold"),
         ).pack(side="left", padx=22)
         tk.Label(
             header,
-            text="Syntech Cafe",
+            text="Syntech Cāfé",
             bg="#ffffff",
             fg=MUTED_COLOR,
             font=("Segoe UI", 10),

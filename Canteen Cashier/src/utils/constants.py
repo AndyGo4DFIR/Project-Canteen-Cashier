@@ -6,7 +6,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 MENU_FILE = DATA_DIR / "menu.json"
 ORDERS_FILE = DATA_DIR / "orders.json"
 
-APP_NAME = "SynCafe"
+APP_NAME = "SynCāfé"
 WINDOW_BACKGROUND = "#f4f1ec"
 CARD_BACKGROUND = "#ffffff"
 ACCENT_COLOR = "#79583f"
