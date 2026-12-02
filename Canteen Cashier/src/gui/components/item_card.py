@@ -6,25 +6,26 @@ from ...utils.money import format_rupiah
 
 class ItemCard(ttk.Frame):
     def __init__(self, master, menu_item, on_add) -> None:
-        super().__init__(master, padding=14, style="Card.TFrame")
-        ttk.Label(
+        super().__init__(master, padding=16, style="Card.TFrame")
+        ttk.Button(
             self,
-            text=menu_item.name,
-            font=("Segoe UI", 11, "bold"),
-            wraplength=190,
-        ).pack(anchor="w")
-        ttk.Label(
-            self,
-            text=menu_item.category,
-            style="Muted.TLabel",
-        ).pack(anchor="w", pady=(4, 6))
+            text="+  Add to Cart",
+            style="Accent.TButton",
+            command=lambda: on_add(menu_item),
+        ).pack(side="bottom", fill="x")
         ttk.Label(
             self,
             text=format_rupiah(menu_item.price),
-            font=("Segoe UI", 11, "bold"),
-        ).pack(anchor="w", pady=(0, 10))
-        ttk.Button(
+            style="CardPrice.TLabel",
+        ).pack(side="bottom", anchor="w", pady=(6, 12))
+        ttk.Label(
             self,
-            text="Add to Cart",
-            command=lambda: on_add(menu_item),
-        ).pack(fill="x")
+            text=menu_item.category.upper(),
+            style="Badge.TLabel",
+        ).pack(anchor="w", pady=(0, 8))
+        ttk.Label(
+            self,
+            text=menu_item.name,
+            style="CardTitle.TLabel",
+            wraplength=200,
+        ).pack(anchor="w")

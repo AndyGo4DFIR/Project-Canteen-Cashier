@@ -3,18 +3,19 @@ from tkinter import ttk
 
 class SummaryPanel(ttk.Frame):
     def __init__(self, master) -> None:
-        super().__init__(master, style="Card.TFrame", padding=14)
-        self.subtotal = ttk.Label(self, text="")
-        self.combo_discount = ttk.Label(self, text="")
-        self.order_discount = ttk.Label(self, text="")
-        self.total = ttk.Label(self, text="", font=("Segoe UI", 13, "bold"))
+        super().__init__(master, style="Card.TFrame", padding=(18, 10))
+        self.subtotal = ttk.Label(self, text="", style="Card.TLabel")
+        self.combo_discount = ttk.Label(self, text="", style="CardDiscount.TLabel")
+        self.order_discount = ttk.Label(self, text="", style="CardDiscount.TLabel")
+        self.total = ttk.Label(self, text="", style="CardTotal.TLabel")
         for label in (
             self.subtotal,
             self.combo_discount,
             self.order_discount,
-            self.total,
         ):
             label.pack(anchor="e", pady=2)
+        ttk.Separator(self, orient="horizontal").pack(fill="x", pady=(6, 4))
+        self.total.pack(anchor="e", pady=2)
 
     def refresh(self, quote, format_money) -> None:
         self.subtotal.configure(text=f"Subtotal: {format_money(quote.subtotal)}")

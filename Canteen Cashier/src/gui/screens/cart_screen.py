@@ -8,29 +8,33 @@ from ..components.summary_panel import SummaryPanel
 
 class CartScreen(ttk.Frame):
     def __init__(self, master, app) -> None:
-        super().__init__(master, padding=24)
+        super().__init__(master, padding=22)
         self.app = app
         ttk.Label(self, text="Cart", style="PageTitle.TLabel").pack(anchor="w")
         ttk.Label(
             self,
             text="Select a row and remove one unit, or clear the cart.",
             style="Muted.TLabel",
-        ).pack(anchor="w", pady=(4, 14))
-
-        self.table = CartTable(self)
-        self.table.pack(fill="both", expand=True)
-        self.summary = SummaryPanel(self)
-        self.summary.pack(fill="x", pady=(12, 8))
+        ).pack(anchor="w", pady=(2, 16))
 
         buttons = ttk.Frame(self)
-        buttons.pack(fill="x")
-        ttk.Button(buttons, text="Remove One", command=self.remove_one).pack(side="left")
-        ttk.Button(buttons, text="Clear Cart", command=self.clear_cart).pack(
-            side="left", padx=8
+        buttons.pack(fill="x", side="bottom")
+        self.summary = SummaryPanel(self)
+        self.summary.pack(fill="x", side="bottom", pady=(12, 12))
+        self.table = CartTable(self)
+        self.table.pack(fill="both", expand=True)
+        ttk.Button(buttons, text="−  Remove One", command=self.remove_one).pack(
+            side="left"
         )
         ttk.Button(
             buttons,
-            text="Continue to Payment",
+            text="✕  Clear Cart",
+            style="Danger.TButton",
+            command=self.clear_cart,
+        ).pack(side="left", padx=8)
+        ttk.Button(
+            buttons,
+            text="Continue to Payment  →",
             style="Accent.TButton",
             command=app.open_payment,
         ).pack(side="right")
